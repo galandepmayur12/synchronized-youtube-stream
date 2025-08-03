@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Synchronized YouTube Stream</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-play-circle"></i> Synchronized YouTube Stream</h1>
+            <p>Watch YouTube videos together with friends across different devices</p>
+        </header>
+
+        <!-- Room Setup -->
+        <div class="room-setup" id="roomSetup">
+            <div class="setup-card">
+                <h2><i class="fas fa-users"></i> Join or Create Room</h2>
+                <div class="input-group">
+                    <input type="text" id="roomId" placeholder="Enter Room ID (e.g., movie-night)" maxlength="20">
+                    <button id="joinRoom" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Join Room
+                    </button>
+                </div>
+                <div class="room-info">
+                    <p><i class="fas fa-info-circle"></i> Share this Room ID with friends to watch together</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Player Section -->
+        <div class="video-section" id="videoSection" style="display: none;">
+            <div class="video-container">
+                <div class="video-header">
+                    <h3><i class="fas fa-video"></i> Room: <span id="currentRoomId"></span></h3>
+                    <div class="room-stats">
+                        <span class="user-count"><i class="fas fa-users"></i> <span id="userCount">1</span> users</span>
+                        <button id="leaveRoom" class="btn btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i> Leave Room
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video URL Input -->
+                <div class="video-input">
+                    <div class="input-group">
+                        <input type="text" id="videoUrl" placeholder="Paste YouTube URL here (e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ)">
+                        <button id="loadVideo" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Load Video
+                        </button>
+                    </div>
+                </div>
+
+                <!-- YouTube Player -->
+                <div class="youtube-player">
+                    <div id="player"></div>
+                </div>
+
+                <!-- Controls -->
+                <div class="video-controls">
+                    <div class="control-group">
+                        <button id="playPause" class="btn btn-control">
+                            <i class="fas fa-play" id="playIcon"></i>
+                        </button>
+                        <div class="progress-container">
+                            <input type="range" id="seekBar" min="0" max="100" value="0" class="seek-bar">
+                            <div class="time-display">
+                                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                            </div>
+                        </div>
+                        <button id="sync" class="btn btn-control">
+                            <i class="fas fa-sync-alt"></i> Sync
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Messages -->
+            <div class="status-messages" id="statusMessages"></div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="connection-status" id="connectionStatus">
+            <span class="status-indicator offline"></span>
+            <span class="status-text">Disconnected</span>
+        </div>
+    </div>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
